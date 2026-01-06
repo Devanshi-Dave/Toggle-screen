@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            /* background-color: red; */
+            width:1300px;
+            /* line-height: -20rem; */
+            margin-top: 10px;
+        }
+        button{
+            display: block;
+            width: 150px;
+            height: 50px;
+            font-size: 1.2rem;
+            /* align-items: center; */
+            margin-left: 50px;
+        }
+        .dark{
+            background-color: black;
+            color: antiquewhite;
+        }
+        .light{
+            background-color: antiquewhite;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h1>Theme Preference</h1><br>
+        <button class="toogle">Toggle Theme</button>
+    </div>
+
+    <script>
+        let body=document.querySelector("body")
+        let btn=document.querySelector("button")
+        
+        let savedTheme=localStorage.getItem("theme")
+        if(savedTheme){
+            body.classList.add(savedTheme)
+        }
+
+        btn.addEventListener("click",function(){
+            if(body.classList.contains("dark")){
+                body.classList.add("light");
+                body.classList.remove("dark")
+                localStorage.setItem("theme","light")
+            }
+            else{
+                body.classList.add("dark");
+                body.classList.remove("light")
+                localStorage.setItem("theme","dark")
+            }
+        })
+    </script>
+</body>
+</html>
